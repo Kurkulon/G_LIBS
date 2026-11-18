@@ -63,52 +63,49 @@ protected:
 
 	TaskList() : _first(0), _last(0), _cur(0), _count(0), _selfptr(this) {}
 
-	void	Add(Task* t);
-	void	Update();
+	//void	Add(Task* t);
+	//void	Update();
 
 	bool	Empty() { return _first == 0; }
 
 	u32		Count() { return _count; }
 
-};
 
-//+++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
-
-void TaskList::Add(Task* task)
-{
-	if (task == 0)	return;
-	if (task->_proc == 0) return;
-
-	u32 t = Lock();
-
-	if (_last == 0)
+	void Add(Task* task)	//+++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
 	{
-		_cur = _first = _last = task;
+		if (task == 0)	return;
+		if (task->_proc == 0) return;
+
+		u32 t = Lock();
+
+		if (_last == 0)
+		{
+			_cur = _first = _last = task;
+		}
+		else
+		{
+			_last->_next = task;
+			_last = task;
+		};
+
+		task->_next = _first;
+
+		_count++;
+
+		Unlock(t);
 	}
-	else
+	
+	void Update() //+++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
 	{
-		_last->_next = task;
-		_last = task;
-	};
+		DEBUG_ASSERT(_selfptr == this);
+		DEBUG_ASSERT(_cur != 0);
 
-	task->_next = _first;
+		_cur->Call();
 
-	_count++;
+		_cur = _cur->_next;
+	}
 
-	Unlock(t);
-}
-
-//+++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
-
-void TaskList::Update()
-{
-	DEBUG_ASSERT(_selfptr == this);
-	DEBUG_ASSERT(_cur != 0);
-
-	_cur->Call();
-
-	_cur = _cur->_next;
-}
+};
 
 //+++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
 
