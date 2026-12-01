@@ -453,6 +453,18 @@
     <None Include="cpp\ADSP\startup_BF607.s">
       <Filter>CPP\ADSP</Filter>
     </None>
+    <None Include="Scatter\SAM4SA_NO_BOOTLOADER.sct">
+      <Filter>Scatter</Filter>
+    </None>
+    <None Include="Scatter\SAME54_20.sct">
+      <Filter>Scatter</Filter>
+    </None>
+    <None Include="Scatter\SAME54_20_BOOT.sct">
+      <Filter>Scatter</Filter>
+    </None>
+    <None Include="Scatter\SAME54_20_NO_BOOTLOADER.sct">
+      <Filter>Scatter</Filter>
+    </None>
   </ItemGroup>
   <ItemGroup>
     <CustomBuild Include="makeobj" />

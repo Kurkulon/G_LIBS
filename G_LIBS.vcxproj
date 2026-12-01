@@ -710,12 +710,16 @@
     <None Include="Scatter\LPC824_NO_BOOTLOADER.sct" />
     <None Include="Scatter\SAM4SA.sct" />
     <None Include="Scatter\SAM4SA_BOOT.sct" />
+    <None Include="Scatter\SAM4SA_NO_BOOTLOADER.sct" />
     <None Include="Scatter\SAME53.sct" />
     <None Include="Scatter\SAME53_18.sct" />
     <None Include="Scatter\SAME53_18_BOOT.sct" />
     <None Include="Scatter\SAME53_18_NO_BOOTLOADER.sct" />
     <None Include="Scatter\SAME53_BOOT.sct" />
     <None Include="Scatter\SAME53_NO_BOOTLOADER.sct" />
+    <None Include="Scatter\SAME54_20.sct" />
+    <None Include="Scatter\SAME54_20_BOOT.sct" />
+    <None Include="Scatter\SAME54_20_NO_BOOTLOADER.sct" />
     <None Include="Scatter\XMC48.sct" />
     <None Include="Scatter\XMC48_BOOT.sct" />
   </ItemGroup>

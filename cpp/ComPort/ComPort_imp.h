@@ -247,6 +247,13 @@ void ComPort::InitHW()
 		uart.MR = _MR;
 		uart.BRGR = _BaudRateRegister;
 
+		if (_PIO_RTS != 0)
+		{
+			_PIO_RTS->PER = _MASK_RTS;
+			_PIO_RTS->OER = _MASK_RTS;
+			_PIO_RTS->CLR(_MASK_RTS);
+		};
+
 	#elif defined(CPU_XMC48)
 
 		HW::Peripheral_Enable(_upid);
